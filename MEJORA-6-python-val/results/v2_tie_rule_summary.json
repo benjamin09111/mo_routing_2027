@@ -1,0 +1,34 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "networkx": "3.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "date": "2026-11-27T13:42:34"
+  },
+  "phase": "V2a",
+  "matlab_trace": "26.1.0.3346908 (R2026a) Update 5",
+  "rules": {
+    "strict": {
+      "traced_calls": "6318/6400",
+      "sp_instances": "1500/1500",
+      "accepted": false
+    },
+    "le_desc": {
+      "traced_calls": "6362/6400",
+      "sp_instances": "1500/1500",
+      "accepted": false
+    },
+    "from_gateway": {
+      "traced_calls": "6237/6400",
+      "sp_instances": "600/1500",
+      "accepted": false
+    },
+    "lowest_pred_id": {
+      "traced_calls": "6400/6400",
+      "sp_instances": "1500/1500",
+      "accepted": true
+    }
+  }
+}

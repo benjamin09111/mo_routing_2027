@@ -1,0 +1,3 @@
+N,lambda,n,trial,variant,omega_sp,omega_mo,omega_moaco,omega_opt,hops_sp,hops_mo,hops_moaco,hops_opt,sched_sp,sched_mo,sched_moaco,sched_opt,demand_mo,demand_opt,status,time_s,time_mo,time_moaco,dual_bound
+66,8,22,1,budget,14,4,4,4,38,42,41,41,0,1,0,1,121.0,120.0,0,1.212,2.1017743,3.4164572,4.003964800309448
+132,8,22,1,budget,20,6,5,5,43,46,45,45,0,0,0,0,180.0,174.25,0,3.998,2.098884,4.05899,5.001873048907388

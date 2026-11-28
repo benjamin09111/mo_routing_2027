@@ -1,0 +1,32 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "networkx": "3.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "date": "2026-11-27T13:42:46"
+  },
+  "phase": "V5a",
+  "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+  "passed": {
+    "edges": 100,
+    "labels_exact": 300,
+    "labels_same_partition": 300,
+    "gateways": 1500,
+    "sensors": 5700,
+    "dest": 5700,
+    "periods": 1900
+  },
+  "totals": {
+    "edges": 100,
+    "labels_exact": 300,
+    "labels_same_partition": 300,
+    "gateways": 1500,
+    "sensors": 5700,
+    "dest": 5700,
+    "periods": 1900
+  },
+  "differences": [],
+  "verdict": "PASS"
+}

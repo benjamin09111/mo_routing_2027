@@ -1,0 +1,17 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "networkx": "3.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "date": "2026-11-27T14:05:22"
+  },
+  "phase": "V6",
+  "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+  "topologies_identical": "300/300",
+  "sensors_identical_n_le_16": "900/900",
+  "sensors_not_replicated_n_ge_17": 600,
+  "periods_identical": "1500/1500",
+  "verdict": "PASS (with documented limitation)"
+}

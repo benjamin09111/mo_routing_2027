@@ -1,0 +1,42 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "networkx": "3.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "date": "2026-11-27T14:05:20"
+  },
+  "phase": "V1",
+  "reference": "MEJORA-2.5-mo-milp\\MO_MILP\\instances_milp_final.mat",
+  "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+  "criterion": "100% identical per instance (demand |diff| <= 1e-9)",
+  "instances": 1500,
+  "passed": {
+    "gateway": 300,
+    "sp_routes": 1500,
+    "omega_sp": 1500,
+    "hops_sp": 1500,
+    "sched_sp": 1500,
+    "demand_sp": 1500,
+    "omega_mo": 1500,
+    "hops_mo": 1500,
+    "sched_mo": 1500,
+    "demand_mo": 1500
+  },
+  "totals": {
+    "gateway": 300,
+    "sp_routes": 1500,
+    "omega_sp": 1500,
+    "hops_sp": 1500,
+    "sched_sp": 1500,
+    "demand_sp": 1500,
+    "omega_mo": 1500,
+    "hops_mo": 1500,
+    "sched_mo": 1500,
+    "demand_mo": 1500
+  },
+  "sp_flows_identical": "21000/21000",
+  "verdict": "PASS",
+  "elapsed_s": 6.9
+}

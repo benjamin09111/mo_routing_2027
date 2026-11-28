@@ -1,0 +1,59 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "networkx": "3.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "date": "2026-11-27T13:39:09"
+  },
+  "phase": "V5b",
+  "trials": "1",
+  "methods": [
+    "degree"
+  ],
+  "k": [
+    1,
+    3,
+    5
+  ],
+  "n": [
+    10,
+    30,
+    50
+  ],
+  "rows": 27,
+  "passed": {
+    "sched": 27,
+    "omega": 27,
+    "hops": 27,
+    "conflict": 27,
+    "contention": 27
+  },
+  "passed_by_routing": {
+    "SP": {
+      "sched": 9,
+      "omega": 9,
+      "hops": 9,
+      "conflict": 9,
+      "contention": 9
+    },
+    "MO": {
+      "sched": 9,
+      "omega": 9,
+      "hops": 9,
+      "conflict": 9,
+      "contention": 9
+    },
+    "MO-ACS": {
+      "sched": 9,
+      "omega": 9,
+      "hops": 9,
+      "conflict": 9,
+      "contention": 9
+    }
+  },
+  "mismatches_trial_method_k_n_routing": [],
+  "verdict": "PASS",
+  "elapsed_s": 42.9
+}

@@ -1,0 +1,21 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "networkx": "3.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "date": "2026-11-27T13:37:28"
+  },
+  "phase": "V4b",
+  "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+  "instances": 41,
+  "passed": {
+    "routes": 41,
+    "candidates_initial": 41,
+    "candidates_final": 41,
+    "iterations": 41
+  },
+  "mismatches": [],
+  "verdict": "PASS"
+}

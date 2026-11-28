@@ -1,0 +1,25 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "networkx": "3.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "date": "2026-11-27T13:04:05"
+  },
+  "phase": "V2",
+  "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+  "criterion": "100% identical MO routes per instance",
+  "instances": 1500,
+  "passed": {
+    "mo_routes": 1500,
+    "omega_mo": 1500,
+    "hops_mo": 1500
+  },
+  "mo_flows_identical": "21000/21000",
+  "mismatches_lambda_n_trial_omegaPy_omegaMatlab": [],
+  "mean_time_py_s": 0.3604,
+  "mean_time_matlab_s": 0.6911,
+  "verdict": "PASS",
+  "elapsed_s": 82.1
+}

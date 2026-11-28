@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "networkx": "3.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "date": "2026-11-27T13:11:12"
+  },
+  "phase": "V3 (sample 30)",
+  "reference": "MEJORA-2.5-mo-milp/MO_MILP/instances_milp_final_milp.csv",
+  "criterion": "omega_opt and hops_opt identical; validity checks in 100% of rows",
+  "rows": 60,
+  "criterion_passed": {
+    "omega_opt_identical": 60,
+    "hops_opt_identical": 60,
+    "status_optimal": 60,
+    "routes_valid": 60,
+    "within_cap": 60,
+    "le_matlab_feasible": 60,
+    "free_le_budget": 60
+  },
+  "informative": {
+    "sched_opt_identical": 60,
+    "demand_opt_identical_1e-9": 60
+  },
+  "total_solver_time_s": 69.0,
+  "verdict": "PASS",
+  "elapsed_s": 19.2
+}

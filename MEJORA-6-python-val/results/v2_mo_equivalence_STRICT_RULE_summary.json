@@ -1,0 +1,483 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "networkx": "3.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "date": "2026-11-27T12:54:55"
+  },
+  "phase": "V2b (diagnostic)",
+  "per_scenario": [
+    {
+      "lambda": 4,
+      "n": 6,
+      "instances": 100,
+      "identical_routes": 93,
+      "omega_py": 0.37,
+      "omega_matlab": 0.34,
+      "omega_diff": 0.03,
+      "omega_ci": [
+        -0.0040187265867829974,
+        0.064018726586783
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 16.42,
+      "hops_matlab": 16.41,
+      "hops_diff": 0.01,
+      "hops_ci": [
+        -0.08136456220954062,
+        0.10136456220954061
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.98,
+      "sched_matlab": 0.98,
+      "sched_diff": 0.0,
+      "sched_ci": [
+        0.0,
+        0.0
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 4,
+      "n": 10,
+      "instances": 100,
+      "identical_routes": 79,
+      "omega_py": 2.64,
+      "omega_matlab": 2.68,
+      "omega_diff": -0.04,
+      "omega_ci": [
+        -0.1288264677018183,
+        0.0488264677018183
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 28.13,
+      "hops_matlab": 28.0,
+      "hops_diff": 0.13,
+      "hops_ci": [
+        -0.01831100830577717,
+        0.27831100830577715
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.73,
+      "sched_matlab": 0.73,
+      "sched_diff": 0.0,
+      "sched_ci": [
+        -0.028202431697773117,
+        0.028202431697773117
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 4,
+      "n": 14,
+      "instances": 100,
+      "identical_routes": 57,
+      "omega_py": 7.69,
+      "omega_matlab": 7.75,
+      "omega_diff": -0.06,
+      "omega_ci": [
+        -0.1483776196161416,
+        0.02837761961614159
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 39.47,
+      "hops_matlab": 39.45,
+      "hops_diff": 0.02,
+      "hops_ci": [
+        -0.1538057084686629,
+        0.19380570846866288
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.06,
+      "sched_matlab": 0.07,
+      "sched_diff": -0.01,
+      "sched_ci": [
+        -0.029842169515086822,
+        0.009842169515086823
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 4,
+      "n": 18,
+      "instances": 100,
+      "identical_routes": 38,
+      "omega_py": 16.0,
+      "omega_matlab": 16.0,
+      "omega_diff": 0.0,
+      "omega_ci": [
+        -0.11280972679109247,
+        0.11280972679109247
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 50.8,
+      "hops_matlab": 50.67,
+      "hops_diff": 0.13,
+      "hops_ci": [
+        -0.13253267844415528,
+        0.3925326784441553
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.0,
+      "sched_matlab": 0.0,
+      "sched_diff": 0.0,
+      "sched_ci": [
+        0.0,
+        0.0
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 4,
+      "n": 22,
+      "instances": 100,
+      "identical_routes": 42,
+      "omega_py": 27.47,
+      "omega_matlab": 27.59,
+      "omega_diff": -0.12,
+      "omega_ci": [
+        -0.277732042929524,
+        0.03773204292952401
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 60.92,
+      "hops_matlab": 61.02,
+      "hops_diff": -0.1,
+      "hops_ci": [
+        -0.36380959221740083,
+        0.1638095922174008
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.0,
+      "sched_matlab": 0.0,
+      "sched_diff": 0.0,
+      "sched_ci": [
+        0.0,
+        0.0
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 8,
+      "n": 6,
+      "instances": 100,
+      "identical_routes": 100,
+      "omega_py": 0.01,
+      "omega_matlab": 0.01,
+      "omega_diff": 0.0,
+      "omega_ci": [
+        0.0,
+        0.0
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 12.16,
+      "hops_matlab": 12.16,
+      "hops_diff": 0.0,
+      "hops_ci": [
+        0.0,
+        0.0
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 1.0,
+      "sched_matlab": 1.0,
+      "sched_diff": 0.0,
+      "sched_ci": [
+        0.0,
+        0.0
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 8,
+      "n": 10,
+      "instances": 100,
+      "identical_routes": 90,
+      "omega_py": 0.31,
+      "omega_matlab": 0.3,
+      "omega_diff": 0.01,
+      "omega_ci": [
+        -0.024483167556548495,
+        0.0444831675565485
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 20.61,
+      "hops_matlab": 20.64,
+      "hops_diff": -0.03,
+      "hops_ci": [
+        -0.11200557197080696,
+        0.05200557197080696
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.99,
+      "sched_matlab": 0.99,
+      "sched_diff": 0.0,
+      "sched_ci": [
+        0.0,
+        0.0
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 8,
+      "n": 14,
+      "instances": 100,
+      "identical_routes": 62,
+      "omega_py": 2.1,
+      "omega_matlab": 2.04,
+      "omega_diff": 0.06,
+      "omega_ci": [
+        -0.02837761961614159,
+        0.1483776196161416
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 29.26,
+      "hops_matlab": 29.29,
+      "hops_diff": -0.03,
+      "hops_ci": [
+        -0.16658539870451952,
+        0.10658539870451952
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.81,
+      "sched_matlab": 0.83,
+      "sched_diff": -0.02,
+      "sched_ci": [
+        -0.04791898297922412,
+        0.007918982979224116
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 8,
+      "n": 18,
+      "instances": 100,
+      "identical_routes": 31,
+      "omega_py": 5.43,
+      "omega_matlab": 5.43,
+      "omega_diff": 0.0,
+      "omega_ci": [
+        -0.1016853135790919,
+        0.1016853135790919
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 37.49,
+      "hops_matlab": 37.44,
+      "hops_diff": 0.05,
+      "hops_ci": [
+        -0.16547654476843576,
+        0.26547654476843574
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.12,
+      "sched_matlab": 0.13,
+      "sched_diff": -0.01,
+      "sched_ci": [
+        -0.054547345581982286,
+        0.03454734558198228
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 8,
+      "n": 22,
+      "instances": 100,
+      "identical_routes": 15,
+      "omega_py": 9.63,
+      "omega_matlab": 9.72,
+      "omega_diff": -0.09,
+      "omega_ci": [
+        -0.20660605662634723,
+        0.026606056626347227
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 45.7,
+      "hops_matlab": 45.73,
+      "hops_diff": -0.03,
+      "hops_ci": [
+        -0.27497996475219266,
+        0.2149799647521927
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.0,
+      "sched_matlab": 0.0,
+      "sched_diff": 0.0,
+      "sched_ci": [
+        0.0,
+        0.0
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 12,
+      "n": 6,
+      "instances": 100,
+      "identical_routes": 100,
+      "omega_py": 0.0,
+      "omega_matlab": 0.0,
+      "omega_diff": 0.0,
+      "omega_ci": [
+        0.0,
+        0.0
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 10.65,
+      "hops_matlab": 10.65,
+      "hops_diff": 0.0,
+      "hops_ci": [
+        0.0,
+        0.0
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 1.0,
+      "sched_matlab": 1.0,
+      "sched_diff": 0.0,
+      "sched_ci": [
+        0.0,
+        0.0
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 12,
+      "n": 10,
+      "instances": 100,
+      "identical_routes": 95,
+      "omega_py": 0.02,
+      "omega_matlab": 0.01,
+      "omega_diff": 0.01,
+      "omega_ci": [
+        -0.009842169515086823,
+        0.029842169515086822
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 18.29,
+      "hops_matlab": 18.29,
+      "hops_diff": 0.0,
+      "hops_ci": [
+        -0.028202431697773117,
+        0.028202431697773117
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 1.0,
+      "sched_matlab": 1.0,
+      "sched_diff": 0.0,
+      "sched_ci": [
+        0.0,
+        0.0
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 12,
+      "n": 14,
+      "instances": 100,
+      "identical_routes": 61,
+      "omega_py": 0.44,
+      "omega_matlab": 0.58,
+      "omega_diff": -0.14,
+      "omega_ci": [
+        -0.22927305909258922,
+        -0.0507269409074108
+      ],
+      "omega_ci_contains_0": false,
+      "hops_py": 25.8,
+      "hops_matlab": 25.78,
+      "hops_diff": 0.02,
+      "hops_ci": [
+        -0.08160706399953152,
+        0.12160706399953153
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.99,
+      "sched_matlab": 0.99,
+      "sched_diff": 0.0,
+      "sched_ci": [
+        0.0,
+        0.0
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 12,
+      "n": 18,
+      "instances": 100,
+      "identical_routes": 25,
+      "omega_py": 2.52,
+      "omega_matlab": 2.45,
+      "omega_diff": 0.07,
+      "omega_ci": [
+        -0.09506254692958724,
+        0.23506254692958725
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 32.93,
+      "hops_matlab": 32.79,
+      "hops_diff": 0.14,
+      "hops_ci": [
+        -0.06340973313434722,
+        0.34340973313434725
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.67,
+      "sched_matlab": 0.7,
+      "sched_diff": -0.03,
+      "sched_ci": [
+        -0.11200557197080696,
+        0.05200557197080696
+      ],
+      "sched_ci_contains_0": true
+    },
+    {
+      "lambda": 12,
+      "n": 22,
+      "instances": 100,
+      "identical_routes": 4,
+      "omega_py": 5.49,
+      "omega_matlab": 5.56,
+      "omega_diff": -0.07,
+      "omega_ci": [
+        -0.24443380696858175,
+        0.10443380696858173
+      ],
+      "omega_ci_contains_0": true,
+      "hops_py": 40.23,
+      "hops_matlab": 40.16,
+      "hops_diff": 0.07,
+      "hops_ci": [
+        -0.1470946181750509,
+        0.2870946181750509
+      ],
+      "hops_ci_contains_0": true,
+      "sched_py": 0.06,
+      "sched_matlab": 0.04,
+      "sched_diff": 0.02,
+      "sched_ci": [
+        -0.02868494549580312,
+        0.06868494549580312
+      ],
+      "sched_ci_contains_0": true
+    }
+  ],
+  "overall": {
+    "omega_diff_ci": [
+      -0.02266666666666667,
+      -0.04854093971467853,
+      0.0032076063813451933
+    ],
+    "omega_relative_diff": -0.004225702212279393,
+    "sched_diff_ci": [
+      -0.0033333333333333335,
+      -0.01084609694484415,
+      0.004179430278177484
+    ],
+    "omega_py_better": 144,
+    "omega_equal": 1240,
+    "omega_matlab_better": 116,
+    "wilcoxon_omega_p": 0.10687868429862114,
+    "scenarios_omega_ci_contains_0": 14,
+    "scenarios_sched_ci_contains_0": 15,
+    "scenarios": 15
+  }
+}

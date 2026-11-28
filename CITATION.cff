@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "TSCH Routing Simulator: minimal-overlap routing for EDF-schedulable TSCH networks"
+version: 0.2.0
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/benjamin09111/mo_routing_2027"
+authors:
+  - family-names: "Morales"
+    given-names: "Benjamín"
+    affiliation: "Universidad Diego Portales"
+    email: "benjamin.morales3@mail.udp.cl"
+keywords:
+  - TSCH
+  - WirelessHART
+  - 6TiSCH
+  - routing
+  - EDF schedulability
+  - ant colony system

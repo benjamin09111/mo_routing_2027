@@ -1,0 +1,28 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.2",
+    "scipy": "1.16.1",
+    "networkx": "3.5",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "date": "2026-11-27T13:38:48"
+  },
+  "phase": "V4",
+  "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+  "criterion": "Omega, hops, sched identical and demand within 1e-9, per instance",
+  "rows": 1500,
+  "criterion_passed": {
+    "omega_identical": 1500,
+    "hops_identical": 1500,
+    "sched_identical": 1500,
+    "demand_identical_1e-9": 1500,
+    "never_worse_than_mo": 1500,
+    "not_below_milp_optimum": 1500
+  },
+  "optimal_vs_milp_budget": "1495/1500",
+  "mismatches_lambda_n_trial_omegaPy_omegaMl_hopsPy_hopsMl": [],
+  "mean_time_py_s": 1.232,
+  "mean_time_matlab_s": 0.534,
+  "verdict": "PASS",
+  "elapsed_s": 362.2
+}

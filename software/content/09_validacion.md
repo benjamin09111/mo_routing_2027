@@ -1,4 +1,4 @@
-## Validation: does Python compute the same as MATLAB? (MEJORA-6)
+## Validation: does Python compute the same as MATLAB? 
 
 All the thesis results were computed in MATLAB. This simulator runs in Python, so before using it we had to show that the `tschroute` engine **reproduces the MATLAB results**. The acceptance criteria were fixed **before** running each phase.
 

@@ -1,7 +1,7 @@
 """Precomputed MATLAB results for the comparison module (no recomputation).
 
 Tables are built by data/build_offline_data.py from the .mat / .csv files of
-MEJORA-1..4. This module filters them and computes means with 95% confidence
+the MATLAB stages 1 to 4. This module filters them and computes means with 95% confidence
 intervals and paired differences (same topologies and flows for every method).
 """
 

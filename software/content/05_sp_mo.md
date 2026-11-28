@@ -17,7 +17,7 @@ MO starts from SP and improves the routes **iteratively**:
 
 Every edge incident to a shared node is penalized, not only the edges in use, because overlaps occur at **nodes**: otherwise a route could re-enter the same node through a different edge.
 
-### The penalty factor $\psi$ (MEJORA-2)
+### The penalty factor $\psi$
 
 The original work sets $\psi=\lambda/N$, equal to the network density, so that denser networks use a larger step. Sweeping twelve values between 0.001 and 10:
 
@@ -28,4 +28,4 @@ Conclusion: $\psi$ is a **speed parameter**, and a fixed value close to 0.1 is a
 
 ### An implementation detail: ties
 
-With $\psi=\lambda/N$, many routes have **identical cost**, and the winner of a tie changes the trajectory of MO in later iterations. The validation (MEJORA-6) identified MATLAB's rule: on an exact tie, the predecessor with the **lowest node id** wins. The engine of this simulator uses that rule, which is why it reproduces MATLAB bit for bit.
+With $\psi=\lambda/N$, many routes have **identical cost**, and the winner of a tie changes the trajectory of MO in later iterations. The validation identified MATLAB's rule: on an exact tie, the predecessor with the **lowest node id** wins. The engine of this simulator uses that rule, which is why it reproduces MATLAB bit for bit.

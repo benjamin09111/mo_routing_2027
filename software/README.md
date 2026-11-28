@@ -21,7 +21,7 @@ Every algorithm is evaluated with an EDF schedulability test: channel contention
      - demand vs H, demand per flow, conflict matrix, node load, convergence and per-flow table;
      - **TSCH schedule:** a slotframe (time slot × channel offset) built by simulating global EDF over one hyperperiod, with half-duplex nodes, w cells per hop and per-flow response times. It is illustrative; the thesis results rely on the analytic test, which is sufficient (pessimistic);
      - export of the configuration and results (JSON), results and schedule cells (CSV) and every figure (SVG).
-- **Comparison** (precomputed): the thesis results over 50 or 100 topologies, with 95% confidence intervals, paired differences and the exact optimum (MILP) as reference. Values come from the original MATLAB outputs and are never recomputed.
+- **Comparison** (precomputed): the thesis results over 100 topologies, with 95% confidence intervals, paired differences and the exact optimum (MILP) as reference. Values come from the original MATLAB outputs and are never recomputed.
 - **Methodology:** the network and flow model, the schedulability test, the algorithms, the validation and the references, with formulas.
 
 ## Validated engine

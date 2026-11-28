@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import random
 
 import pandas as pd
 import streamlit as st
@@ -74,13 +73,13 @@ def topo_cfg() -> TopologyConfig:
 def flow_cfg() -> FlowConfig:
     P = _P()
     return FlowConfig(int(P["k"]), P["centrality"], P["assignment"], int(P["n"]), int(P["m"]), int(P["w"]),
-                      P["delta_mode"], int(P["flow_seed"]))
+                      "worst3", int(P["flow_seed"]))
 
 
 def routing_cfg() -> RoutingConfig:
     P = _P()
     algos = tuple(a for a in ALGORITHMS if a in (P["algorithms"] or []))
-    return RoutingConfig(algos, float(P["psi"]), int(P["k_max"]), int(P["max_extra_hops"]), int(P["num_ants"]),
+    return RoutingConfig(algos, float(P["lam"]) / int(P["N"]), int(P["k_max"]), int(P["max_extra_hops"]), int(P["num_ants"]),
                          int(P["max_iter"]), float(P["q0"]))
 
 
@@ -110,13 +109,12 @@ GEN_LABEL = {"ngres": "NG-RES (sprand, λ)", "esl": "ESL (Bernoulli, d)"}
 
 
 def _experiment_chips(topo: TopologyConfig, flows: FlowConfig | None = None) -> list[tuple[str, str]]:
-    chips = [("model", topo.generator.upper())]
+    chips = []
     if topo.source == "thesis":
-        chips.append(("thesis topology", str(topo.trial)))
+        chips.append(("reference network", "fixed"))
         if topo.generator == "ngres":
             chips.append(("λ", f"{topo.lam:g}"))
     else:
-        chips.append(("seed", str(topo.seed)))
         chips.append(("N", str(topo.N)))
         chips.append(("λ", f"{topo.lam:.2f}") if topo.generator == "ngres" else ("d", f"{topo.density:.2f}"))
     if flows is not None:
@@ -134,7 +132,7 @@ def _metadata(topo, flows, routing, scen) -> list[tuple[str, str]]:
         ("Simulator", f"v{APP_VERSION}"),
         ("Engine", f"tschroute v{tschroute.__version__} (validated against MATLAB)"),
         ("Network model", GEN_LABEL[topo.generator]),
-        ("Origin", f"thesis, topology {topo.trial}" if topo.source == "thesis" else f"seed {topo.seed}"),
+        ("Origin", "thesis reference network" if topo.source == "thesis" else f"seed {topo.seed}"),
         ("N / density", f"{topo.N} / {dens}"),
         ("Gateways", gws),
         ("Flows", f"n = {flows.n}, seed {flows.seed}"),
@@ -155,40 +153,36 @@ def _figure(fig, key: str, filename: str):
 
 
 # --------------------------------------------------------------------------- steps
+def _title_with_next(title: str, next_step: int, disabled: bool = False, button_share: float = 0.42) -> None:
+    """Panel title with the button that goes to the next step, on the same line."""
+    a, b = st.columns([1 - button_share, button_share], vertical_alignment="center")
+    with a:
+        components.panel_title(title)
+    with b:
+        st.button("Continue →", key=f"next_{next_step}", type="primary", width="stretch",
+                  disabled=disabled, on_click=_advance, args=(next_step,))
+
+
 def step_topology():
     P = _P()
     left, right = st.columns([0.29, 0.71], gap="medium")
     with left:
         with st.container(border=True):
-            components.panel_title("Network generator")
-            widget(st.segmented_control, "generator", "Model",
-                   options=["ngres", "esl"], required=True, on_change=_on_generator,
-                   format_func=lambda g: {"ngres": "NG-RES λ (sprand)", "esl": "ESL density d"}[g])
-            widget(st.segmented_control, "source", "Origin", options=["random", "thesis"], required=True,
-                   format_func=lambda s: {"random": "Generated network", "thesis": "Thesis network"}[s])
-            if P["source"] == "random":
-                widget(st.number_input, "N", "Number of nodes N", min_value=10, max_value=150, step=1)
-                if P["generator"] == "ngres":
-                    widget(st.slider, "lam", "Target mean degree λ", min_value=2.0, max_value=16.0, step=0.5)
-                else:
-                    widget(st.slider, "density", "Link probability d", min_value=0.03, max_value=0.30, step=0.01)
-                c1, c2 = st.columns([0.62, 0.38], vertical_alignment="bottom")
-                with c1:
-                    widget(st.number_input, "topo_seed", "Seed", min_value=1, max_value=10**9, step=1)
-                with c2:
-                    if st.button("Random", help="Draw a new seed", width="stretch"):
-                        _set("topo_seed", random.randint(1, 99999))
-                        st.rerun()
-            else:
-                if P["generator"] == "ngres":
-                    widget(st.segmented_control, "lam_thesis", "Density λ (NG-RES dataset)", options=[4, 8, 12],
-                           required=True, format_func=lambda v: f"λ = {v}")
-                widget(st.slider, "trial", "Thesis topology", min_value=1, max_value=100)
+            _title_with_next("Network generator", 2)
+            # custom NG-RES network (Gutierrez Gaitan et al., 2021): the user sets N and lambda
+            P["generator"], P["source"] = "ngres", "random"
+            widget(st.number_input, "N", "Number of nodes N", min_value=10, max_value=150, step=1)
+            widget(st.slider, "lam", "Target mean degree λ", min_value=2.0, max_value=16.0, step=0.5)
+            n_max = min(50, int(P["N"]) - P["k"])
+            if P["n"] > n_max:
+                _set("n", n_max)
+            widget(st.slider, "n", "Number of senders (flows) n", min_value=1, max_value=n_max)
+            st.caption("Each sender is a sensor node that periodically sends a message (a flow) to its gateway. "
+                       "They are chosen at random and highlighted in the network.")
             widget(st.toggle, "show_ids", "Show node IDs")
-        components.note("<b>Methodological note.</b> NG-RES (Gutiérrez Gaitán et al., 2021): λ controls the mean "
-                        "degree; sprand discards repeated positions, so the actual degree is slightly below λ. "
-                        "ESL (2023): every pair of nodes is linked with probability d. With «Thesis network» the "
-                        "topology is identical to the MATLAB one (MEJORA-6 validation, phase V6).")
+        components.note("<b>Methodological note.</b> Random network as in NG-RES (Gutiérrez Gaitán et al., 2021): "
+                        "λ controls the mean degree; repeated links are discarded, so the actual degree is "
+                        "slightly below λ.")
     with right:
         with st.spinner("Generating the network"):
             g, pos, stats = cached_topology(topo_cfg())
@@ -197,9 +191,11 @@ def step_topology():
                                 ("Diameter", f"{stats['diameter']} hops"),
                                 ("Connectivity", "Connected" if stats["connected"] else "Disconnected")])
         with st.container(border=True):
-            _figure(graph_view.topology_figure(g, pos, show_ids=P["show_ids"], height=620), "topo_fig",
-                    "topology")
-            components.figure_footer(components.TOPO_LEGEND, _experiment_chips(topo_cfg()))
+            scen = cached_scenario(topo_cfg(), flow_cfg())
+            _figure(graph_view.topology_figure(g, pos, (), None, scen.sensors, None, height=430,
+                                               show_ids=P["show_ids"]), "topo_fig", "topology")
+            components.figure_footer(components.TOPO_LEGEND + [("fill", "Sender (colour = flow)")],
+                                     _experiment_chips(topo_cfg()))
 
 
 ROUTING_TABLE = (
@@ -218,28 +214,12 @@ ROUTING_TABLE = (
 def step_routing():
     P = _P()
     with st.container(border=True):
-        components.panel_title("Routing algorithms")
-        widget(st.pills, "algorithms", "Selection (several, to compare them on the same topology)",
+        _title_with_next("Routing algorithms", 3, disabled=not P["algorithms"], button_share=0.14)
+        widget(st.pills, "algorithms", "Click an algorithm to include or exclude it (selected ones are highlighted)",
                options=list(ALGORITHMS), selection_mode="multi", format_func=lambda a: theme.ALGO_LABELS[a])
         st.markdown(ROUTING_TABLE, unsafe_allow_html=True)
-    a, b = st.columns(2, gap="medium")
-    with a:
-        with st.container(border=True):
-            components.panel_title("MO parameters")
-            widget(st.number_input, "psi", "Penalty factor ψ", min_value=0.001, max_value=10.0,
-                   step=0.01, format="%.4f",
-                   help="The paper uses ψ = λ/N. MEJORA-2 showed that ψ controls convergence speed, not quality; "
-                        "≈ 0.1 converges fastest.")
-            widget(st.slider, "k_max", "Maximum iterations k_max", min_value=10, max_value=300, step=10)
-    with b:
-        with st.container(border=True):
-            components.panel_title("MO-ACS parameters")
-            widget(st.slider, "max_extra_hops", "Extra hops allowed over SP", min_value=0, max_value=4)
-            with st.expander("Colony parameters (Dorigo and Gambardella, 1997, p. 56)"):
-                widget(st.slider, "num_ants", "Ants per cycle", min_value=2, max_value=30)
-                widget(st.slider, "max_iter", "Maximum cycles", min_value=5, max_value=150, step=5)
-                widget(st.slider, "q0", "Exploitation probability q0", min_value=0.0, max_value=1.0, step=0.05)
-                st.caption("β = 2, ρ = ξ = 0.1; stops after 20 cycles without improvement or when Ω = 0.")
+        st.caption("All algorithms use the parameters of the study: ψ = λ/N and k_max = 100 for MO; "
+                   "hop budget SP + 2, 10 ants, q0 = 0.9, β = 2, ρ = ξ = 0.1 for MO-ACS.")
     if not P["algorithms"]:
         components.note("Select at least one algorithm to continue.", "warn")
 
@@ -251,10 +231,12 @@ def step_flows():
     left, right = st.columns([0.29, 0.71], gap="medium")
     with left:
         with st.container(border=True):
-            components.panel_title("Gateways")
+            _title_with_next("Gateways", 4)
             widget(st.segmented_control, "k", "Number of gateways k", options=[1, 2, 3, 4, 5], required=True)
             widget(st.selectbox, "centrality", "Designation (most central node)",
                    options=list(CENTRALITY_LABELS), format_func=CENTRALITY_LABELS.get)
+            st.caption("In many networks the same node is the most central for every measure, so the gateway "
+                       "may not change.")
             if P["k"] > 1:
                 widget(st.segmented_control, "assignment", "Destination of each sensor",
                        options=["cluster", "nearest"], required=True,
@@ -262,34 +244,34 @@ def step_flows():
                 st.caption("With k > 1: NJW spectral clustering, then the most central node of each cluster.")
         with st.container(border=True):
             components.panel_title("Flows and schedulability model")
-            n_max = min(50, g.num_nodes - P["k"])
-            if P["n"] > n_max:
-                _set("n", n_max)
-            widget(st.slider, "n", "Number of flows n", min_value=1, max_value=n_max)
             c1, c2 = st.columns(2)
             with c1:
                 widget(st.selectbox, "m", "Channels m", options=[1, 2, 4, 8, 16])
             with c2:
                 widget(st.segmented_control, "w", "Slots per hop w", options=[1, 2], required=True)
-            widget(st.segmented_control, "delta_mode", "Conflict model Δ", options=["worst3", "precise"],
-                   required=True, format_func=lambda d: {"worst3": "3·δ (NG-RES)", "precise": "Eq. 4 (ESL)"}[d])
-            widget(st.number_input, "flow_seed", "Flow seed", min_value=1, max_value=10**9, step=1)
-            st.caption("Periods drawn from {16, 32, 64, 128} slots; D = T; H = 128.")
+            st.caption("**Channels m:** radio channels that can transmit in the same time slot; more channels, "
+                       "less contention.  \n"
+                       "**Slots per hop w:** time slots reserved for each hop of a message (2 allows one "
+                       "retransmission).  \n"
+                       "**Conflicts:** when two routes share a node, each delays the other by 3 slots (the model "
+                       "of the study).  \n"
+                       "**Periods:** each flow sends one message every 16, 32, 64 or 128 slots (drawn at random) and "
+                       "must deliver it before the next one; the test covers H = 128 slots.")
     with right:
         flows = flow_cfg()
         scen = cached_scenario(topo, flows)
         per = ", ".join(f"{t}: {scen.periods.count(t)}" for t in (16, 32, 64, 128) if t in scen.periods)
         components.stats_strip([("Gateways", " ".join(f"G{i + 1}=n{v}" for i, v in enumerate(scen.gateways))),
-                                ("Flows", str(len(scen.sensors))), ("Periods (T: flows)", per),
-                                ("Thesis instance", "Identical to MATLAB" if scen.thesis_instance else "No")])
+                                ("Flows", str(len(scen.sensors))), ("Periods (T: flows)", per)])
         flow_of = [f"period {t} · destination G{scen.gateways.index(d) + 1}" for t, d in
                    zip(scen.periods, scen.destinations)]
         with st.container(border=True):
             fig = graph_view.topology_figure(g, pos, scen.gateways, scen.labels if P["k"] > 1 else None,
-                                             scen.sensors, flow_of, height=620, show_ids=P["show_ids"])
+                                             (), None, height=430, show_ids=P["show_ids"])
             _figure(fig, "flows_fig", "gateways_flows")
             components.figure_footer([("", "Node"), ("line", "Wireless link (edge)"), ("sq", "Gateway"),
-                                      ("fill", "Sensor (colour = flow)")], _experiment_chips(topo, flows))
+                                      ("fill", "Cluster (k > 1)")] if P["k"] > 1 else
+                                     [("", "Node"), ("line", "Wireless link (edge)"), ("sq", "Gateway")], _experiment_chips(topo, flows))
 
 
 def _run_key():
@@ -302,14 +284,14 @@ def step_execute():
     if not routing.algorithms:
         components.note("Go back to step 2 and select at least one algorithm.", "warn")
         return
-    c1, c2 = st.columns([0.2, 0.8], vertical_alignment="center")
+    c1, c2, c3 = st.columns([0.16, 0.16, 0.68], vertical_alignment="center")
     with c1:
         run = st.button("Run", type="primary", width="stretch")
-    with c2:
-        last = st.session_state.get("last_key")
-        if last is not None and last != (topo, flows, routing):
-            components.note("Parameters changed since the last run. Run again.", "warn")
-        elif last is None:
+    if st.session_state.get("last_key") is not None or run:
+        with c2:
+            st.button("Start again", width="stretch", on_click=_restart, key="restart")
+    elif st.session_state.get("last_key") is None:
+        with c3:
             st.caption("Computes the routes, the overlaps and the EDF schedulability test of each algorithm.")
     if run:
         with st.spinner("Running"):
@@ -356,12 +338,12 @@ def step_execute():
                         verdict = "schedulable" if rr.schedulable else "not schedulable"
                         st.markdown(f"**{name}** · Ω = {rr.omega} · {verdict}")
                         fig = graph_view.routes_figure(g, pos, scen, rr, _visible(rr, scen, None, only_shared),
-                                                       height=500, show_arrows=arrows, show_ids=ids)
+                                                       height=420, show_arrows=arrows, show_ids=ids)
                         fig.update_layout(showlegend=False)
                         _figure(fig, f"side_{name}", f"routes_{name}")
             else:
                 sel = [flow_names.index(f) for f in chosen] if chosen else None
-                fig = graph_view.routes_figure(g, pos, scen, r, _visible(r, scen, sel, only_shared), height=660,
+                fig = graph_view.routes_figure(g, pos, scen, r, _visible(r, scen, sel, only_shared), height=470,
                                                show_arrows=arrows, show_ids=ids)
                 _figure(fig, "routes_fig", f"routes_{algo}")
             components.figure_footer(components.ROUTE_LEGEND,
@@ -505,21 +487,33 @@ def _flow_table(results, scen, flows) -> pd.DataFrame:
 
 # --------------------------------------------------------------------------- page
 def _goto(step: int) -> None:
+    """Move to a step already reached (Previous, or a tab of a reached step)."""
+    if step <= st.session_state.get("max_step", 1):
+        st.session_state.step = step
+
+
+def _restart() -> None:
+    """Start again: every parameter back to its default, wizard back to step 1."""
+    for k in list(st.session_state.keys()):
+        del st.session_state[k]
+    st.session_state.step = 1
+    st.session_state.max_step = 1
+
+
+def _advance(step: int) -> None:
+    """Continue: moves forward and unlocks the step."""
+    st.session_state.max_step = max(st.session_state.get("max_step", 1), step)
     st.session_state.step = step
 
 
 def render():
     _P()
     step = st.session_state.setdefault("step", 1)
+    reachable = st.session_state.setdefault("max_step", 1)
     components.page_header("Network simulation", "Experimental framework for industrial wireless networks")
-    components.step_tabs(STEPS, step, _goto)
-    st.write("")
+    components.step_tabs(STEPS, step, _goto, reachable=reachable)
     [step_topology, step_routing, step_flows, step_execute][step - 1]()
     st.write("")
     b1, _, b2 = st.columns([0.16, 0.68, 0.16])
     if step > 1:
-        b1.button("Previous", width="stretch", on_click=_goto, args=(step - 1,), key="nav_prev")
-    if step < len(STEPS):
-        disabled = step == 2 and not _P()["algorithms"]
-        b2.button("Next", type="primary", width="stretch", disabled=disabled, on_click=_goto,
-                  args=(step + 1,), key="nav_next")
+        b1.button("← Previous", width="stretch", on_click=_goto, args=(step - 1,), key="nav_prev")

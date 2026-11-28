@@ -37,8 +37,21 @@ def compute(scenario: str, algos: tuple, trials: tuple, m: int, centrality: str,
     return offline.aggregate(df, facet, metric), df, facet
 
 
+def _restart() -> None:
+    """Start again: comparison options back to their defaults and results hidden."""
+    for k in [k for k in st.session_state.keys() if str(k).startswith("cmp_")]:
+        del st.session_state[k]
+
+
+def _study_setup() -> None:
+    """Configuration of the thesis figures: single gateway, m = 8, SP, MO and MO-ACS with the exact optimum."""
+    _restart()
+    st.session_state.update(cmp_scenario="single", cmp_m=8, cmp_algos=list(ALGOS), cmp_milp=True,
+                            cmp_excl=False, cmp_shown=True)
+
+
 def render():
-    components.page_header("Algorithm comparison", "Thesis results over 50 or 100 topologies")
+    components.page_header("Algorithm comparison", "Thesis results over 100 topologies")
     D = data()
     meta = D["meta"]
 
@@ -56,11 +69,8 @@ def render():
                                           format_func=CENTRALITY.get, key="cmp_cent")
                 m = 16
         with c2:
-            a, b = st.columns(2)
-            with a:
-                alg_a = st.selectbox("Algorithm A", ALGOS, index=1, key="cmp_a")
-            with b:
-                alg_b = st.selectbox("Algorithm B", ALGOS, index=2, key="cmp_b")
+            algos_sel = st.pills("Algorithms (click to include or exclude)", ALGOS, selection_mode="multi",
+                                 default=list(ALGOS), key="cmp_algos")
             with_milp = st.toggle("Show the exact optimum (MILP)", value=scenario == "single",
                                   disabled=scenario != "single", key="cmp_milp",
                                   help="Available for a single gateway only, n ∈ {6, 10, 14, 18, 22}.")
@@ -68,20 +78,31 @@ def render():
             st.markdown("**Topologies**")
             t1, t2 = st.columns([0.62, 0.38], vertical_alignment="bottom")
             with t1:
-                count = st.segmented_control("Count", [50, 100], default=100, required=True, key="cmp_count",
-                                             label_visibility="collapsed")
+                count = 100  # the study ran 100 topologies
+                st.segmented_control("Count", [100], default=100, required=True, key="cmp_count",
+                                     label_visibility="collapsed")
             with t2:
                 st.button("1000", disabled=True, width="stretch", key="cmp_1000",
                           help="Not available: requires running the 1000 topologies in MATLAB.")
             exclude = st.toggle("Exclude 1–10 (MO-ACS tuning set)", value=False, key="cmp_excl",
                                 help="MO-ACS was tuned on topologies 1–10; the paper evaluates on 11–100.")
-        show = st.button("Show results", type="primary", key="cmp_go")
+        b1, b2, b3, _ = st.columns([0.16, 0.16, 0.16, 0.52])
+        with b1:
+            show = st.button("Show results", type="primary", key="cmp_go", width="stretch",
+                             disabled=not algos_sel)
+        with b2:
+            st.button("Study setup", key="cmp_study", width="stretch", on_click=_study_setup,
+                      help="Single gateway, m = 8, SP, MO and MO-ACS with the exact optimum: the setting of "
+                           "the thesis figures.")
+        if st.session_state.get("cmp_shown") or show:
+            with b3:
+                st.button("Start again", key="cmp_restart", width="stretch", on_click=_restart)
 
     src = meta["single_gateway"] if scenario == "single" else meta["multigateway"]
     components.note(f"<b>Results precomputed in MATLAB</b> ({src.get('matlab_version', '')}). This module does not "
-                    f"recompute anything; it only reads <code>{src['source']}</code>. Cross-stage consistency "
-                    f"verified: {meta['cross_check']['instances_checked']} identical instances between MEJORA-3 "
-                    f"and MEJORA-2.5.", "warn")
+                    f"recompute anything; it only reads the MATLAB result files of the study. Consistency "
+                    f"verified: {meta['cross_check']['instances_checked']} identical instances between the MO-ACS "
+                    f"and MILP result files.", "warn")
 
     if show:
         bar = st.progress(0.0, text="Loading precomputed results")
@@ -95,7 +116,10 @@ def render():
         return
 
     trials = tuple(offline.trial_set(int(count), exclude))
-    algos = tuple(dict.fromkeys([alg_a, alg_b]))
+    algos = tuple(a for a in ALGOS if a in (algos_sel or []))
+    if not algos:
+        st.caption("Select at least one algorithm.")
+        return
     if scenario == "single":
         def facet_label(f):
             return f"λ = {f}"
@@ -106,7 +130,7 @@ def render():
     desc = (f"{n_topo} topologies ({trials[0]}–{trials[-1]}) · " +
             (f"N = 66, m = {m}, w = 2, Δ = 3·δ" if scenario == "single" else
              f"N = 75, d = 0.1, m = 16, w = 1, Δ by ESL Eq. 4, gateways by {CENTRALITY[centrality].lower()}"))
-    st.markdown(f"#### {alg_a} vs {alg_b}")
+    st.markdown(f"#### {' vs '.join(algos)}")
     st.caption(desc)
 
     tabs = st.tabs(["Schedulability", "Overlaps Ω", "Hops", "Conflicts", "Contention", "Difference A − B",
@@ -127,12 +151,17 @@ def render():
                 components.note("The MILP curve is the exact minimum of Ω with the same hop budget as MO-ACS "
                                 "(SP + 2).")
     with tabs[5]:
+        d1, d2, _ = st.columns([0.2, 0.2, 0.6])
+        with d1:
+            alg_a = st.selectbox("Algorithm A", ALGOS, index=1, key="cmp_a")
+        with d2:
+            alg_b = st.selectbox("Algorithm B", ALGOS, index=2, key="cmp_b")
         if alg_a == alg_b:
             st.info("Select two different algorithms to see their paired difference.")
         else:
             met = st.segmented_control("Metric", ["sched", "omega", "hops", "conflict"], default="sched",
                                        required=True, key="cmp_diffm", format_func=lambda k: offline.METRICS[k])
-            _, df, facet = compute(scenario, algos, trials, int(m), centrality, False, met)
+            _, df, facet = compute(scenario, (alg_a, alg_b), trials, int(m), centrality, False, met)
             diff = offline.paired_difference(df, facet, met, alg_a, alg_b)
             st.plotly_chart(cc.paired_diff(diff, facet, facet_label, alg_a, alg_b, offline.METRICS[met]),
                             key="cmp_diff", theme=None, config=theme.plot_config(f"difference_{met}"))
@@ -149,4 +178,4 @@ def render():
         table = pd.concat({"Schedulability": t, "Overlaps Ω": o}, axis=1).round(3)
         st.dataframe(table, height=480)
         st.download_button("Download table (CSV)", table.to_csv().encode("utf-8"),
-                           file_name=f"comparison_{scenario}_{alg_a}_vs_{alg_b}.csv", mime="text/csv")
+                           file_name=f"comparison_{scenario}_{'_'.join(algos)}.csv", mime="text/csv")

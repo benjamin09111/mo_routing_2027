@@ -12,7 +12,7 @@ MODULES = (
     '<table class="res"><thead><tr><th>Module</th><th>Content</th><th>Computation</th></tr></thead><tbody>'
     '<tr><td>Simulator</td><td>Topology, routing (SP, MO, MO-ACS), gateways and flows on one network; routes, '
     'overlaps, demand and EDF test.</td><td>Live, validated Python engine</td></tr>'
-    '<tr><td>Comparison</td><td>Thesis results over 50 or 100 topologies, with 95% CIs, paired differences and the '
+    '<tr><td>Comparison</td><td>Thesis results over 100 topologies, with 95% CIs, paired differences and the '
     'exact optimum (MILP).</td><td>Precomputed in MATLAB</td></tr>'
     '<tr><td>Methodology</td><td>Network and flow model, schedulability test, algorithms, validation and '
     'references.</td><td>—</td></tr></tbody></table>')
@@ -71,6 +71,10 @@ def render():
         components.panel_title("Modules")
         st.markdown(MODULES, unsafe_allow_html=True)
     with c2:
-        components.panel_title("Validation of the computation engine (MEJORA-6)")
+        components.panel_title("Validation of the computation engine")
+        components.note("<b>Validated against MATLAB.</b> The Python engine of this simulator reproduces the "
+                        "MATLAB implementation of the study exactly: SP, MO, MO-ACS, the exact optimum (MILP) and "
+                        "the EDF schedulability test give identical results on every instance compared, so live "
+                        "runs are equivalent to the thesis computations.")
         st.markdown(VALIDATION, unsafe_allow_html=True)
     st.caption("Master's thesis, Universidad Diego Portales. Baseline: Gutiérrez Gaitán et al., NG-RES 2021.")

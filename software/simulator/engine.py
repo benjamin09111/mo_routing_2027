@@ -2,7 +2,7 @@
 
 The functions are pure (same inputs, same outputs), so the user interface can
 cache them. All random draws use ``MatlabRandStream``: with the thesis seeds a
-run reproduces the MATLAB instances exactly (validated in MEJORA-6).
+run reproduces the MATLAB instances exactly (validated against MATLAB).
 """
 
 from __future__ import annotations
@@ -255,7 +255,7 @@ def flow_contributions(result: AlgorithmResult, scen: Scenario, flows: FlowConfi
 def run_record(topo, flows, routing, scen: Scenario, results: dict) -> dict:
     """Serializable record of a run (to export and reproduce it)."""
     return {
-        "software": "TSCH-EDF simulator (tschroute engine, MEJORA-6)",
+        "software": "TSCH-EDF simulator (tschroute engine)",
         "topology": asdict(topo), "flows": asdict(flows), "routing": asdict(routing),
         "gateways": scen.gateways, "sensors": scen.sensors, "destinations": scen.destinations,
         "periods": scen.periods,

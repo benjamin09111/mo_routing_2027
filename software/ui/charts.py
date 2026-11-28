@@ -43,9 +43,9 @@ def flow_demand(cont, conf, periods, height=380) -> go.Figure:
     """Contention and conflict demand contributed by each flow at l = H."""
     labels = [f"F{i + 1}<br><sub>T={t}</sub>" for i, t in enumerate(periods)]
     fig = go.Figure()
-    fig.add_bar(x=labels, y=cont, name="Contention", marker_color=theme.CONTENTION,
+    fig.add_bar(x=labels, y=cont, name="Contention demand", marker_color=theme.CONTENTION,
                 hovertemplate="%{x}: contention %{y:.1f} slots<extra></extra>")
-    fig.add_bar(x=labels, y=conf, name="Conflicts", marker_color=theme.CONFLICT,
+    fig.add_bar(x=labels, y=conf, name="Conflict demand", marker_color=theme.CONFLICT,
                 hovertemplate="%{x}: conflicts %{y:.1f} slots<extra></extra>")
     fig.update_layout(barmode="stack", height=height, yaxis_title="Demand contributed at ℓ = H (slots)",
                       legend=dict(orientation="h", y=1.08, x=0), margin=dict(t=40))

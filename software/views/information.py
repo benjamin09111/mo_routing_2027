@@ -59,7 +59,7 @@ def render():
             sec = st.radio("Contents", [s for s, _ in SECTIONS], format_func=dict(SECTIONS).get,
                            key="info_section", label_visibility="collapsed")
         st.caption("Draft for review by the author. Figures come from the thesis paper and the README files of "
-                   "MEJORA-1 to 6; references come from its verified bibliography.")
+                   "all research stages; references come from its verified bibliography.")
     with right:
         st.markdown(_text(sec))
         if sec == "03_planificabilidad":

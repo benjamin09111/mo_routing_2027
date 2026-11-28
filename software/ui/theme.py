@@ -108,6 +108,7 @@ h1, h2, h3, h4, h5 {{ color: {INK}; letter-spacing: -0.005em; font-weight: 600; 
 * {{ box-shadow: none !important; }}
 
 /* top bar (full-bleed) */
+html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ overflow-x: hidden !important; }}
 .st-key-topbar {{ background: {PRIMARY}; width: 100vw !important; max-width: 100vw !important;
   position: relative; left: 50%; transform: translateX(-50%); margin-bottom: 18px;
   padding: 0 max(24px, calc((100vw - 1480px) / 2 + 5rem)) !important; min-height: 54px;
@@ -128,10 +129,11 @@ h1, h2, h3, h4, h5 {{ color: {INK}; letter-spacing: -0.005em; font-weight: 600; 
   font-weight: 600; }}
 
 /* page header */
-.pagehead {{ display:flex; align-items:baseline; gap:14px; margin: 0 0 12px 0; flex-wrap: wrap; }}
-.pagehead h1 {{ font-size: 1.85rem; margin: 0; font-weight: 600; }}
+[data-testid="stMain"] [data-testid="stVerticalBlock"] {{ gap: .55rem; }}
+.pagehead {{ display:flex; align-items:baseline; gap:14px; margin: 0 0 6px 0; flex-wrap: wrap; }}
+.pagehead h1 {{ font-size: 1.5rem; margin: 0; font-weight: 600; }}
 .pagehead .sep {{ width:1px; height: 26px; background: {MUTED}; align-self: center; }}
-.pagehead .sub {{ font-size: 1.15rem; color: {MUTED}; }}
+.pagehead .sub {{ font-size: 1rem; color: {MUTED}; }}
 
 /* panels */
 div[data-testid="stVerticalBlockBorderWrapper"] {{ background: {SURFACE}; border-radius: {RADIUS} !important;
@@ -140,7 +142,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{ background: {SURFACE}; border
 
 /* step tabs */
 .st-key-steps button {{ border-radius: {RADIUS} !important; border: 1px solid {BORDER} !important;
-  background: {SURFACE} !important; min-height: 48px; padding: 0 14px !important; }}
+  background: {SURFACE} !important; min-height: 38px; padding: 0 12px !important; }}
 .st-key-steps button > div {{ width: 100%; justify-content: flex-start !important; }}
 .st-key-steps button p {{ font-size: 1.02rem !important; color: {INK}; text-align: left; }}
 .st-key-steps button code {{ font-family: {MONO} !important; background: {PRIMARY_SOFT}; color: {INK};
@@ -148,10 +150,14 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{ background: {SURFACE}; border
 .st-key-steps button[kind="primary"] {{ border: 2px solid {PRIMARY} !important; }}
 .st-key-steps button[kind="primary"] p {{ color: {PRIMARY} !important; font-weight: 600; }}
 .st-key-steps button[kind="primary"] code {{ background: {PRIMARY}; color: #FFFFFF; }}
+[class*="st-key-next_"] button p {{ white-space: nowrap; }}
+.st-key-steps button:disabled {{ cursor: default !important; background: #EEF1F4 !important; border-color: {BORDER} !important; opacity: 1 !important; }}
+.st-key-steps button:disabled p {{ color: #A3AEB8 !important; }}
+.st-key-steps button:disabled code {{ background: #DDE3E9; color: #A3AEB8; }}
 
 /* stats strip */
 .strip {{ display:grid; background:{SURFACE}; border:1px solid {BORDER}; border-radius:{RADIUS};
-  padding: 12px 0; margin-bottom: 12px; }}
+  padding: 6px 0; margin-bottom: 6px; }}
 .strip .cell {{ padding: 2px 22px; border-right: 1px solid {BORDER}; }}
 .strip .cell:last-child {{ border-right: none; }}
 .strip .v {{ font-size: 1.45rem; font-weight: 600; color: {INK}; line-height: 1.2; }}
@@ -173,7 +179,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{ background: {SURFACE}; border
   border-radius:{RADIUS}; margin-left:6px; white-space:nowrap; }}
 
 /* notes */
-.note {{ background:{PRIMARY_SOFT}; border-left:3px solid {PRIMARY}; padding:10px 14px; border-radius:{RADIUS};
+.note {{ background:{PRIMARY_SOFT}; border-left:3px solid {PRIMARY}; padding:6px 12px; font-size:.86rem; border-radius:{RADIUS};
   color:{INK}; font-size:.9rem; }}
 .note b {{ font-weight:600; }}
 .warn {{ background:#FBF4E6; border-left:3px solid #A67318; padding:10px 14px; border-radius:{RADIUS};

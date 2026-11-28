@@ -29,4 +29,4 @@ $n$ distinct **sensors** are chosen at random. Each generates a periodic flow $\
 
 Random **seeds** depend only on the topology, on $\lambda$ (or $k$) and on $n$. All methods therefore solve **exactly the same instances**, which enables **paired** comparisons.
 
-With «Thesis network», the simulator regenerates the thesis topologies bit for bit, thanks to the generator validated in MEJORA-6.
+With «Thesis network», the simulator regenerates the thesis topologies bit for bit, thanks to the generator validated against MATLAB (see Validation).

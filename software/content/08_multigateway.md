@@ -1,4 +1,4 @@
-## Multiple gateways (MEJORA-4)
+## Multiple gateways
 
 With a single gateway, in saturated networks the conflicts exceed the hyperperiod **even at the minimum number of overlaps**: all traffic converges to one point. Distributing it among $k$ gateways helps, and choosing the gateway nodes by **centrality** already improves schedulability [6], [13].
 

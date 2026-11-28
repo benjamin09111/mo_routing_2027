@@ -5,4 +5,3 @@ plotly==7.2.0
 pyarrow==26.0.1
 scipy==1.16.1
 streamlit==1.67.0
--e ../MEJORA-6-python-val

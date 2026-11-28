@@ -49,7 +49,7 @@ python -m venv .venv
 # .venv/bin/python -m pip install -r requirements.txt       # Linux / macOS
 ```
 
-`requirements.txt` pins NumPy, SciPy and NetworkX to the versions used for the validation, and installs the engine from `../MEJORA-6-python-val`.
+`requirements.txt` pins NumPy, SciPy and NetworkX to the versions used for the validation. The engine is loaded directly from `../MEJORA-6-python-val`, so no extra installation is needed.
 
 ## Usage
 

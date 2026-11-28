@@ -6,6 +6,8 @@ This repository holds the code, data and software of a study on routing for indu
 - **MO:** minimal-overlap routing (Gutiérrez Gaitán et al., NG-RES 2021).
 - **MO-ACS:** MO refined with an Ant Colony System, the method proposed here.
 
+A fourth algorithm, **K-SP** (Yen's K shortest paths with greedy selection and local search), was also evaluated as a simpler alternative (Stage 7). It beats MO but not MO-ACS, so it was not developed further.
+
 The repository has three parts:
 
 1. **Research stages:** the MATLAB implementation and the results that back the paper and thesis.
@@ -23,6 +25,7 @@ The repository has three parts:
 | [`MEJORA-3-mo-aco/`](MEJORA-3-mo-aco/) | Stage 3: MO-ACS | MATLAB |
 | [`MEJORA-4-multigateway/`](MEJORA-4-multigateway/) | Stage 4: multi-gateway designation (centrality + spectral clustering) with SP, MO and MO-ACS | MATLAB |
 | [`MEJORA-6-python-val/`](MEJORA-6-python-val/) | Stage 6: the `tschroute` engine and its validation against Stages 1–4 | Python |
+| [`MEJORA-7-ksp/`](MEJORA-7-ksp/) | Stage 7: K-SP routing (Yen's K shortest paths + local search) against MO and MO-ACS; research only | MATLAB |
 | [`scripts_paper/`](scripts_paper/) | Script that draws the paper figures from the stage results | Python |
 | [`figuras_paper_en/`](figuras_paper_en/) | Paper figures (English) | PNG |
 
@@ -52,7 +55,7 @@ The application opens at `http://localhost:8501`. See [`software/README.md`](sof
 
 ## Reproducing the results
 
-**MATLAB stages (1–4).** The stages were run with MATLAB R2026a. Each one starts from its `main/` script, as described in its README.
+**MATLAB stages (1–4 and 7).** The stages were run with MATLAB R2026a. Each one starts from its `main/` script, as described in its README.
 - Without the Parallel Computing Toolbox, `parfor` loops run serially.
 - The stage results are stored next to the code (`*.mat`, `*.csv`), so every figure can be redrawn without running MATLAB again.
 

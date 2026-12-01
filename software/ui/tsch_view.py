@@ -32,9 +32,9 @@ def slotframe_figure(schedule, n_flows: int, window: tuple[int, int], height: in
         tag = "R" if c.attempt > 1 else ""
         width = window[1] - window[0] + 1
         if width <= 16:
-            text[c.channel, c.slot] = f"F{c.flow + 1}{tag}<br>{c.sender}→{c.receiver}"
+            text[c.channel, c.slot] = f"F{c.flow + 1}-h{c.hop}{tag}<br>{c.sender}→{c.receiver}"
         elif width <= 32:
-            text[c.channel, c.slot] = f"F{c.flow + 1}{tag}"
+            text[c.channel, c.slot] = f"F{c.flow + 1}-h{c.hop}{tag}"
         kind = "retransmission (reserved)" if c.attempt > 1 else "transmission"
         hover[c.channel, c.slot] = (f"<b>Slot {c.slot}, channel offset {c.channel}</b><br>Flow F{c.flow + 1}, job "
                                     f"{c.job + 1}<br>Link {c.sender} → {c.receiver} (hop {c.hop})<br>{kind}<br>"
